@@ -1,0 +1,44 @@
+/* Estilo base para la botonera */
+.launchpad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #e5e3de;
+}
+
+/* Estilo para los pads */
+.pad {
+  background: radial-gradient(#eaedef, #c2c4c6);
+  font-size: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  height: 100px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pad.playing {
+  background: radial-gradient(#cedae8, #d7e6ef);
+  transform: scale(1.08);
+}
+
+/* Responsive: menos espacio en pantallas chicas */
+@media (max-width: 600px) {
+  .launchpad {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    padding: 10px;
+    gap: 8px;
+  }
+  .pad {
+    font-size: 1rem;
+    height: 60px;
+  }
+}
